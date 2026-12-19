@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubai Rent Increase Calculator: RERA Rules (Decree 43 of 2013)</title>
+<meta name="description" content="Free Dubai rent increase calculator. Enter your rent and the RERA average for similar units to see the maximum increase allowed and your new rent.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-renters-tools/">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-renters-tools/">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-renters-tools/ar.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much can a landlord increase rent in Dubai?","acceptedAnswer":{"@type":"Answer","text":"It depends how far your rent is below the RERA average for similar units: 0% up to 10% below, then 5%, 10%, 15% and a maximum of 20%."}},{"@type":"Question","name":"Where do I find the average rent?","acceptedAnswer":{"@type":"Answer","text":"Use the official rental index calculator of the Dubai Land Department (RERA)."}},{"@type":"Question","name":"How much notice must the landlord give?","acceptedAnswer":{"@type":"Answer","text":"Normally 90 days' written notice before the contract ends."}},{"@type":"Question","name":"Does this apply outside Dubai?","acceptedAnswer":{"@type":"Answer","text":"No. Other emirates have their own rules."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">Dubai Renters Tools</a><a class="lang" href="ar.html">العربية</a></div></header>
+<main class="wrap">
+<h1>Dubai Rent Increase Calculator</h1>
+<p class="lead">Find out the most your landlord can raise your rent when you renew.</p>
+<form id="f" class="card" novalidate>
+  <label for="rent">Current yearly rent (AED)</label>
+  <input id="rent" name="rent" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 80000">
+  <label for="market">Average yearly rent of similar units (AED)</label>
+  <input id="market" name="market" type="number" min="0" step="any" inputmode="decimal" placeholder="from the RERA rental index">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimates only.</strong> Rent rules differ by emirate and change. The rent increase bands follow Dubai Decree No. 43 of 2013 and use RERA's rental index, which only RERA and the Dubai Land Department can confirm for your unit. Not legal advice. For disputes, contact the Rental Disputes Centre.</div>
+<h2>Dubai rent increase bands (Decree 43 of 2013)</h2><div class="tbl"><table><tr><th>Your rent is below the average by</th><th>Maximum increase</th></tr><tr><td>Up to 10%</td><td>0%</td></tr><tr><td>11% to 20%</td><td>5%</td></tr><tr><td>21% to 30%</td><td>10%</td></tr><tr><td>31% to 40%</td><td>15%</td></tr><tr><td>More than 40%</td><td>20%</td></tr></table></div><ul><li>The average rent comes from the official RERA rental index for similar units in the same area. Get it from the Dubai Land Department's rental index calculator.</li><li>A landlord who wants to change terms or raise rent normally must give the tenant at least <strong>90 days' written notice</strong> before the contract ends.</li></ul><p>Example: rent AED 80,000, average AED 100,000: 20% below, so the maximum increase is 5% and the new rent is AED 84,000.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How much can a landlord increase rent in Dubai?</summary><p>It depends how far your rent is below the RERA average for similar units: 0% up to 10% below, then 5%, 10%, 15% and a maximum of 20%.</p></details>
+<details><summary>Where do I find the average rent?</summary><p>Use the official rental index calculator of the Dubai Land Department (RERA).</p></details>
+<details><summary>How much notice must the landlord give?</summary><p>Normally 90 days' written notice before the contract ends.</p></details>
+<details><summary>Does this apply outside Dubai?</summary><p>No. Other emirates have their own rules.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Rent increase calculator</a></li><li><a href="move-in-cost-calculator-dubai.html">Move-in cost calculator</a></li><li><a href="rent-vs-buy-calculator-uae.html">Rent vs buy calculator</a></li><li><a href="rent-to-salary-calculator.html">Rent to salary checker</a></li><li><a href="examples.html">Rent increase examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© Dubai Renters Tools · <a href="privacy.html">Privacy</a> · Not legal advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+function band(p){return p<=10?0:p<=20?5:p<=30?10:p<=40?15:20;}
+var r=parseFloat(f.rent.value),m=parseFloat(f.market.value);
+if(!(r>0)||!(m>0))return fail("Please enter your current rent and the average rent for similar units.");
+var below=(m-r)/m*100,pct=below<=10?0:band(below),mx=r*(1+pct/100);
+show('<div>Maximum increase allowed</div><div class="big">'+pct+'%</div><table><tr><td>Current rent</td><td>'+money(r)+'</td></tr><tr><td>Average rent of similar units</td><td>'+money(m)+'</td></tr><tr><td>Your rent is below average by</td><td>'+Math.max(below,0).toFixed(1)+'%</td></tr><tr><td>Maximum new rent</td><td>'+money(mx)+'</td></tr></table>'+(below<=10?'<p>No increase is allowed because your rent is within 10% of the average or above it.</p>':''));
+});
+})();
+</script>
+</body>
+</html>
