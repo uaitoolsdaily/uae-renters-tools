@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent vs Buy Calculator UAE: Monthly Cost and Cash Needed</title>
+<meta name="description" content="Free UAE rent vs buy calculator. Compare your rent with the monthly cost of a mortgage and service charges, and see the cash needed up front.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-renters-tools/rent-vs-buy-calculator-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-renters-tools/rent-vs-buy-calculator-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-renters-tools/ar-rent-vs-buy-calculator-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it cheaper to rent or buy in the UAE?","acceptedAnswer":{"@type":"Answer","text":"It depends on price, rate and how long you stay. Use your own rent and property numbers."}},{"@type":"Question","name":"What fees apply when buying?","acceptedAnswer":{"@type":"Answer","text":"A 4% land department fee plus agent, mortgage and valuation fees."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">Dubai Renters Tools</a><a class="lang" href="ar-rent-vs-buy-calculator-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Rent vs Buy Calculator</h1>
+<p class="lead">Compare renting with buying, including mortgage, fees and service charges.</p>
+<form id="f" class="card" novalidate>
+  <label for="rent">Monthly rent (AED)</label>
+  <input id="rent" name="rent" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 6000">
+  <label for="price">Property price (AED)</label>
+  <input id="price" name="price" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1000000">
+  <label for="down">Down payment (%)</label>
+  <input id="down" name="down" type="number" min="0" step="any" inputmode="decimal" placeholder="20" value="20">
+  <label for="rate">Mortgage rate per year (%)</label>
+  <input id="rate" name="rate" type="number" min="0" step="any" inputmode="decimal" placeholder="4.5" value="4.5">
+  <label for="years">Mortgage term (years)</label>
+  <input id="years" name="years" type="number" min="0" step="any" inputmode="decimal" placeholder="25" value="25">
+  <label for="service">Service charge and upkeep per month (AED)</label>
+  <input id="service" name="service" type="number" min="0" step="any" inputmode="decimal" placeholder="700" value="700">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimates only.</strong> Rent rules differ by emirate and change. The rent increase bands follow Dubai Decree No. 43 of 2013 and use RERA's rental index, which only RERA and the Dubai Land Department can confirm for your unit. Not legal advice. For disputes, contact the Rental Disputes Centre.</div>
+<h2>What this compares</h2><p>It compares the monthly cash cost of owning with your rent, and shows the cash you need up front. It does not predict property prices or include the money you could earn by investing the deposit. Buying costs in the UAE usually include a <strong>4% Dubai Land Department fee</strong> and agent and mortgage fees.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Is it cheaper to rent or buy in the UAE?</summary><p>It depends on price, rate and how long you stay. Use your own rent and property numbers.</p></details>
+<details><summary>What fees apply when buying?</summary><p>A 4% land department fee plus agent, mortgage and valuation fees.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Rent increase calculator</a></li><li><a href="move-in-cost-calculator-dubai.html">Move-in cost calculator</a></li><li><a href="rent-vs-buy-calculator-uae.html">Rent vs buy calculator</a></li><li><a href="rent-to-salary-calculator.html">Rent to salary checker</a></li><li><a href="examples.html">Rent increase examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© Dubai Renters Tools · <a href="privacy.html">Privacy</a> · Not legal advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+function emi(P,a,n){return a===0?P/n:P*(a/1200)/(1-Math.pow(1+a/1200,-n));}
+var rent=parseFloat(f.rent.value),pr=parseFloat(f.price.value),dn=parseFloat(f.down.value),rt=parseFloat(f.rate.value),y=parseFloat(f.years.value),sc=parseFloat(f.service.value)||0;
+if(!(rent>0)||!(pr>0)||isNaN(dn)||dn<0||dn>=100||isNaN(rt)||rt<0||!(y>0))return fail("Please enter valid numbers.");
+var loan=pr*(1-dn/100),m=emi(loan,rt,Math.round(y*12)),own=m+sc,up=pr*dn/100+pr*0.04+pr*0.02;
+show('<div>Monthly cost to own</div><div class="big">'+money(own)+'</div><table><tr><td>Mortgage payment</td><td>'+money(m)+'</td></tr><tr><td>Service charge per month</td><td>'+money(sc)+'</td></tr><tr><td>Monthly rent</td><td>'+money(rent)+'</td></tr><tr><td>Monthly difference (own − rent)</td><td>'+money(own-rent)+'</td></tr><tr><td>Cash up front to buy (down payment + 4% land fee + 2% agent)</td><td>'+money(up)+'</td></tr><tr><td>Years of rent the up-front cash would pay</td><td>'+(up/(rent*12)).toFixed(1)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

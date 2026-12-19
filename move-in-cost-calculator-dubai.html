@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubai Move-In Cost Calculator: Deposit, Commission, Ejari and First Rent</title>
+<meta name="description" content="Free Dubai rental move-in cost calculator. See the cash needed up front: security deposit, agent commission, Ejari and your first rent payment.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-renters-tools/move-in-cost-calculator-dubai.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-renters-tools/move-in-cost-calculator-dubai.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-renters-tools/ar-move-in-cost-calculator-dubai.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is the security deposit in Dubai?","acceptedAnswer":{"@type":"Answer","text":"Commonly 5% of yearly rent for unfurnished and 10% for furnished units."}},{"@type":"Question","name":"What is the agent commission?","acceptedAnswer":{"@type":"Answer","text":"Commonly 5% of yearly rent, and negotiable."}},{"@type":"Question","name":"What is Ejari?","acceptedAnswer":{"@type":"Answer","text":"The government registration of your tenancy contract."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">Dubai Renters Tools</a><a class="lang" href="ar-move-in-cost-calculator-dubai.html">العربية</a></div></header>
+<main class="wrap">
+<h1>Dubai Move-In Cost Calculator</h1>
+<p class="lead">Work out the cash you need before you get the keys.</p>
+<form id="f" class="card" novalidate>
+  <label for="rent">Yearly rent (AED)</label>
+  <input id="rent" name="rent" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 80000">
+  <label for="furn">Unit</label>
+  <select id="furn" name="furn"><option value="0">Unfurnished (5% deposit)</option><option value="1">Furnished (10% deposit)</option></select>
+  <label for="comm">Agent commission (% of yearly rent)</label>
+  <input id="comm" name="comm" type="number" min="0" step="any" inputmode="decimal" placeholder="5" value="5">
+  <label for="ejari">Ejari fee (AED, edit to the current fee)</label>
+  <input id="ejari" name="ejari" type="number" min="0" step="any" inputmode="decimal" placeholder="220" value="220">
+  <label for="cheques">Number of rent cheques</label>
+  <input id="cheques" name="cheques" type="number" min="0" step="any" inputmode="decimal" placeholder="4" value="4">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimates only.</strong> Rent rules differ by emirate and change. The rent increase bands follow Dubai Decree No. 43 of 2013 and use RERA's rental index, which only RERA and the Dubai Land Department can confirm for your unit. Not legal advice. For disputes, contact the Rental Disputes Centre.</div>
+<h2>What you pay up front</h2><ul><li><strong>Security deposit:</strong> commonly 5% of yearly rent for an unfurnished unit and 10% for a furnished one. It is refundable if the unit is returned in good condition.</li><li><strong>Agent commission:</strong> commonly 5% of yearly rent, but it can be negotiated.</li><li><strong>Ejari:</strong> the tenancy contract registration fee. The default here is an estimate, so check the current fee.</li><li><strong>First payment:</strong> yearly rent divided by the number of cheques.</li></ul><p>Utility connection fees and deposits (such as DEWA) are extra.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How much is the security deposit in Dubai?</summary><p>Commonly 5% of yearly rent for unfurnished and 10% for furnished units.</p></details>
+<details><summary>What is the agent commission?</summary><p>Commonly 5% of yearly rent, and negotiable.</p></details>
+<details><summary>What is Ejari?</summary><p>The government registration of your tenancy contract.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Rent increase calculator</a></li><li><a href="move-in-cost-calculator-dubai.html">Move-in cost calculator</a></li><li><a href="rent-vs-buy-calculator-uae.html">Rent vs buy calculator</a></li><li><a href="rent-to-salary-calculator.html">Rent to salary checker</a></li><li><a href="examples.html">Rent increase examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© Dubai Renters Tools · <a href="privacy.html">Privacy</a> · Not legal advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var r=parseFloat(f.rent.value),c=parseFloat(f.comm.value),e=parseFloat(f.ejari.value)||0,ch=parseFloat(f.cheques.value)||1,fu=f.furn.value==="1";
+if(!(r>0)||isNaN(c)||c<0||ch<1)return fail("Please enter yearly rent, commission and number of cheques.");
+var dep=r*(fu?0.10:0.05),com=r*c/100,first=r/ch,total=dep+com+e+first;
+show('<div>Cash needed to move in</div><div class="big">'+money(total)+'</div><table><tr><td>Security deposit (refundable)</td><td>'+money(dep)+'</td></tr><tr><td>Agent commission</td><td>'+money(com)+'</td></tr><tr><td>Ejari registration</td><td>'+money(e)+'</td></tr><tr><td>First rent payment</td><td>'+money(first)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

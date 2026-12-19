@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent to Salary Calculator UAE: How Much Rent Can I Afford?</title>
+<meta name="description" content="Free UAE rent affordability calculator. Check what share of your salary goes on rent and the rent that fits 30% and 40% of income.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-renters-tools/rent-to-salary-calculator.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-renters-tools/rent-to-salary-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-renters-tools/ar-rent-to-salary-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much rent can I afford in the UAE?","acceptedAnswer":{"@type":"Answer","text":"A common guide is 30% of income, stretching to 40%."}},{"@type":"Question","name":"Does the guide include bills?","acceptedAnswer":{"@type":"Answer","text":"No. Utilities and service charges are on top."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">Dubai Renters Tools</a><a class="lang" href="ar-rent-to-salary-calculator.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Rent to Salary Calculator</h1>
+<p class="lead">See what share of your salary your rent takes.</p>
+<form id="f" class="card" novalidate>
+  <label for="rent">Yearly rent (AED)</label>
+  <input id="rent" name="rent" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 72000">
+  <label for="salary">Monthly salary (AED)</label>
+  <input id="salary" name="salary" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 15000">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimates only.</strong> Rent rules differ by emirate and change. The rent increase bands follow Dubai Decree No. 43 of 2013 and use RERA's rental index, which only RERA and the Dubai Land Department can confirm for your unit. Not legal advice. For disputes, contact the Rental Disputes Centre.</div>
+<h2>The rent-to-salary rule of thumb</h2><p>A common guide is to keep rent at about <strong>30%</strong> of your income, and many people stretch to 40%. It is only a guide: family size, other debts and savings goals matter too.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How much rent can I afford in the UAE?</summary><p>A common guide is 30% of income, stretching to 40%.</p></details>
+<details><summary>Does the guide include bills?</summary><p>No. Utilities and service charges are on top.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Rent increase calculator</a></li><li><a href="move-in-cost-calculator-dubai.html">Move-in cost calculator</a></li><li><a href="rent-vs-buy-calculator-uae.html">Rent vs buy calculator</a></li><li><a href="rent-to-salary-calculator.html">Rent to salary checker</a></li><li><a href="examples.html">Rent increase examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© Dubai Renters Tools · <a href="privacy.html">Privacy</a> · Not legal advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var r=parseFloat(f.rent.value),s=parseFloat(f.salary.value);
+if(!(r>0)||!(s>0))return fail("Please enter rent and salary.");
+var p=r/(s*12)*100,v=p<=30?"Comfortable":p<=40?"Stretched":"Very high";
+show('<div>Rent as share of salary</div><div class="big">'+p.toFixed(0)+'%</div><table><tr><td>Verdict</td><td>'+v+'</td></tr><tr><td>Monthly rent</td><td>'+money(r/12)+'</td></tr><tr><td>Yearly rent at 30% of salary</td><td>'+money(s*12*.3)+'</td></tr><tr><td>Yearly rent at 40% of salary</td><td>'+money(s*12*.4)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>
